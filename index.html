@@ -1,90 +1,90 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="A static GitHub Pages dashboard that visualizes referring website data for checkout.stripe.com."
+      content="一个用于可视化 checkout.stripe.com 引荐来源网站数据的 GitHub Pages 静态仪表盘。"
     />
-    <title>Stripe Checkout Referring Map</title>
+    <title>Stripe Checkout 引荐来源地图</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#overview" aria-label="Stripe Checkout Referring Map home">
+      <a class="brand" href="#overview" aria-label="Stripe Checkout 引荐来源地图首页">
         <span class="brand-mark" aria-hidden="true">S</span>
-        <span>Stripe Checkout Referring Map</span>
+        <span>Stripe Checkout 引荐来源地图</span>
       </a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#overview" class="is-active">Overview</a>
-        <a href="#domains">Referring Domains</a>
-        <a href="#methodology">Methodology</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#overview" class="is-active">总览</a>
+        <a href="#domains">引荐域名</a>
+        <a href="#methodology">数据说明</a>
         <a href="#readme">README</a>
       </nav>
-      <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">
-        View on GitHub
+      <a class="github-link" href="https://github.com/xianyu110/seo-referring-visualizer" target="_blank" rel="noreferrer">
+        查看 GitHub
       </a>
     </header>
 
     <main>
       <section class="hero section-shell" id="overview">
         <div class="hero-copy">
-          <p class="section-label">Open SEO dashboard</p>
-          <h1>Visualize who sends users into Stripe Checkout.</h1>
+          <p class="section-label">开放式 SEO 数据看板</p>
+          <h1>看清 Stripe Checkout 的引荐来源。</h1>
           <p class="hero-subtitle">
-            A GitHub Pages ready dashboard inspired by
+            这是一个可直接发布到 GitHub Pages 的中文可视化站点，灵感来自
             <a href="https://seo.box/referring/" target="_blank" rel="noreferrer">seo.box/referring</a>.
-            It turns referring-domain tables into a scannable map for SEO, growth, and market research.
+            它把引荐域名表格转换成更容易扫描的图表，方便做 SEO、增长和市场研究。
           </p>
-          <div class="hero-actions" aria-label="Page actions">
-            <a class="button button-primary" href="#domains">Explore domains</a>
-            <a class="button button-secondary" href="#readme">Deployment notes</a>
+          <div class="hero-actions" aria-label="页面操作">
+            <a class="button button-primary" href="#domains">查看引荐域名</a>
+            <a class="button button-secondary" href="#readme">部署说明</a>
           </div>
         </div>
 
-        <div class="snapshot-panel" aria-label="Traffic snapshot">
+        <div class="snapshot-panel" aria-label="流量快照">
           <div class="snapshot-header">
             <div>
-              <span class="muted">Target</span>
+              <span class="muted">目标域名</span>
               <strong>checkout.stripe.com</strong>
             </div>
-            <span class="status-dot">Example dataset</span>
+            <span class="status-dot">示例数据集</span>
           </div>
           <div class="metric-grid" id="metricGrid"></div>
         </div>
       </section>
 
-      <section class="dashboard-grid section-shell" aria-label="Referral overview charts">
+      <section class="dashboard-grid section-shell" aria-label="引荐来源总览图表">
         <article class="panel panel-large">
           <div class="panel-heading">
             <div>
-              <h2>Top Referring Domains</h2>
-              <p>Estimated visits by source domain.</p>
+              <h2>主要引荐域名</h2>
+              <p>按来源域名估算的访问量排名。</p>
             </div>
             <label class="select-control">
-              <span>Show</span>
-              <select id="rankLimit" aria-label="Number of domains to show">
-                <option value="5">Top 5</option>
-                <option value="10" selected>Top 10</option>
-                <option value="15">Top 15</option>
+              <span>显示</span>
+              <select id="rankLimit" aria-label="要展示的域名数量">
+                <option value="5">前 5</option>
+                <option value="10" selected>前 10</option>
+                <option value="15">前 15</option>
               </select>
             </label>
           </div>
-          <div class="bar-chart" id="barChart" aria-label="Horizontal bar chart"></div>
+          <div class="bar-chart" id="barChart" aria-label="横向条形图"></div>
         </article>
 
         <aside class="side-stack">
           <article class="panel">
             <div class="panel-heading compact">
               <div>
-                <h2>Visit Trend</h2>
-                <p>Modeled 30-day movement.</p>
+                <h2>访问趋势</h2>
+                <p>模拟 30 天引荐访问变化。</p>
               </div>
               <span class="change-positive">+8.7%</span>
             </div>
             <svg class="trend-chart" viewBox="0 0 560 240" role="img" aria-labelledby="trendTitle">
-              <title id="trendTitle">Estimated referring visits trend</title>
+              <title id="trendTitle">估算引荐访问趋势</title>
               <defs>
                 <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#147efb" stop-opacity="0.24" />
@@ -100,22 +100,22 @@
           <article class="panel" id="methodology">
             <div class="panel-heading compact">
               <div>
-                <h2>About This Data</h2>
-                <p>Designed for clear interpretation.</p>
+                <h2>关于数据</h2>
+                <p>用于说明结构和可视化方法。</p>
               </div>
             </div>
             <dl class="data-notes">
               <div>
-                <dt>Source style</dt>
-                <dd>Modeled after seo.box referring-domain reports.</dd>
+                <dt>来源样式</dt>
+                <dd>参考 seo.box 的引荐域名报告结构建模。</dd>
               </div>
               <div>
-                <dt>Target domain</dt>
+                <dt>目标域名</dt>
                 <dd>checkout.stripe.com</dd>
               </div>
               <div>
-                <dt>Dataset</dt>
-                <dd>Static example values that can be replaced in <code>app.js</code>.</dd>
+                <dt>数据集</dt>
+                <dd>当前为静态示例数据，可在 <code>app.js</code> 中替换。</dd>
               </div>
             </dl>
           </article>
@@ -126,15 +126,15 @@
         <article class="panel table-panel">
           <div class="panel-heading table-heading">
             <div>
-              <h2>Referring Domains</h2>
-              <p>Search, sort, and inspect the strongest sources.</p>
+              <h2>引荐域名明细</h2>
+              <p>搜索、排序并查看贡献最高的来源网站。</p>
             </div>
             <div class="table-tools">
               <label class="search-control">
-                <span class="sr-only">Search domains</span>
-                <input id="domainSearch" type="search" placeholder="Search domains..." />
+                <span class="sr-only">搜索域名</span>
+                <input id="domainSearch" type="search" placeholder="搜索域名..." />
               </label>
-              <button class="button button-secondary" id="exportCsv" type="button">Export CSV</button>
+              <button class="button button-secondary" id="exportCsv" type="button">导出 CSV</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -143,18 +143,18 @@
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">
-                    <button class="sort-button" data-sort="domain" type="button">Domain</button>
+                    <button class="sort-button" data-sort="domain" type="button">域名</button>
                   </th>
                   <th scope="col">
-                    <button class="sort-button is-sorted" data-sort="visits" type="button">Visits</button>
+                    <button class="sort-button is-sorted" data-sort="visits" type="button">访问量</button>
                   </th>
                   <th scope="col">
-                    <button class="sort-button" data-sort="share" type="button">Share</button>
+                    <button class="sort-button" data-sort="share" type="button">占比</button>
                   </th>
                   <th scope="col">
-                    <button class="sort-button" data-sort="referringDomains" type="button">Referring Domains</button>
+                    <button class="sort-button" data-sort="referringDomains" type="button">引荐域名数</button>
                   </th>
-                  <th scope="col">First Seen</th>
+                  <th scope="col">首次发现</th>
                 </tr>
               </thead>
               <tbody id="domainRows"></tbody>
@@ -166,14 +166,13 @@
       <section class="readme-band" id="readme">
         <div class="section-shell readme-grid">
           <div>
-            <h2>GitHub Pages Ready</h2>
+            <h2>已适配 GitHub Pages</h2>
             <p>
-              This repository can be published directly from the root directory. The README includes the local
-              preview command, data editing notes, and the GitHub Pages settings path.
+              这个仓库可以直接从根目录发布。README 已包含本地预览命令、数据替换方式和 GitHub Pages 发布路径。
             </p>
           </div>
-          <div class="command-card" aria-label="Local preview command">
-            <span>Local preview</span>
+          <div class="command-card" aria-label="本地预览命令">
+            <span>本地预览</span>
             <code>python3 -m http.server 8080</code>
           </div>
         </div>
@@ -181,8 +180,8 @@
     </main>
 
     <footer class="footer">
-      <span>Unofficial visualization. Not affiliated with Stripe or seo.box.</span>
-      <a href="https://seo.box/referring/" target="_blank" rel="noreferrer">Reference page</a>
+      <span>非官方可视化项目，与 Stripe 或 seo.box 无隶属关系。</span>
+      <a href="https://seo.box/referring/" target="_blank" rel="noreferrer">参考页面</a>
     </footer>
 
     <script src="./app.js"></script>

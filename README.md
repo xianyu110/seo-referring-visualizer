@@ -1,4 +1,4 @@
-# Stripe Checkout Referring Map
+# Stripe Checkout 引荐来源地图
 
 一个可直接发布到 GitHub Pages 的静态可视化网站，用来展示 `checkout.stripe.com`
 这类目标域名的 referring websites / 引荐域名数据。
@@ -8,12 +8,18 @@
 
 ## 功能
 
-- 顶部概览指标：Referring Domains、Referring Visits、Referring IPs、Tracked Sources
-- Top Referring Domains 横向条形图
+- 中文界面：导航、按钮、表格、数据说明全部中文化
+- 顶部概览指标：引荐域名数、引荐访问量、引荐 IP 数、已跟踪来源
+- 主要引荐域名横向条形图
 - 30 天趋势线图
-- 可搜索、可排序的 referring domains 表格
+- 可搜索、可排序的引荐域名表格
 - 一键导出 CSV
 - 纯静态 HTML/CSS/JS，无后端、无构建步骤、无外部依赖
+
+## 线上地址
+
+- GitHub 仓库：<https://github.com/xianyu110/seo-referring-visualizer>
+- GitHub Pages：<https://xianyu110.github.io/seo-referring-visualizer/>
 
 ## 本地预览
 

@@ -167,10 +167,10 @@ function renderMetrics() {
   const totalReferringDomains = domainData.reduce((sum, item) => sum + item.referringDomains, 0);
   const totalIps = domainData.reduce((sum, item) => sum + item.referringIps, 0);
   const metrics = [
-    ["Referring Domains", formatNumber.format(totalReferringDomains), "+3.6%"],
-    ["Referring Visits", compactNumber(totalVisits), "+8.7%"],
-    ["Referring IPs", formatNumber.format(totalIps), "+8.9%"],
-    ["Tracked Sources", formatNumber.format(domainData.length), "Static sample"],
+    ["引荐域名数", formatNumber.format(totalReferringDomains), "+3.6%"],
+    ["引荐访问量", compactNumber(totalVisits), "+8.7%"],
+    ["引荐 IP 数", formatNumber.format(totalIps), "+8.9%"],
+    ["已跟踪来源", formatNumber.format(domainData.length), "静态样例"],
   ];
 
   document.getElementById("metricGrid").innerHTML = metrics
@@ -265,7 +265,7 @@ function updateSortButtons() {
 }
 
 function exportCsv() {
-  const header = ["rank", "domain", "visits", "share", "referring_domains", "referring_ips", "first_seen"];
+  const header = ["排名", "域名", "访问量", "占比", "引荐域名数", "引荐IP数", "首次发现"];
   const rows = getFilteredRows().map((item, index) => [
     index + 1,
     item.domain,
@@ -280,7 +280,7 @@ function exportCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "stripe-checkout-referring-domains.csv";
+  link.download = "stripe-checkout-referring-domains-cn.csv";
   link.click();
   URL.revokeObjectURL(url);
 }
