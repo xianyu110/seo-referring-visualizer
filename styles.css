@@ -189,6 +189,28 @@ h1 {
   gap: 12px;
 }
 
+.month-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 10px 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.month-control label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 760;
+  white-space: nowrap;
+}
+
+.month-control select {
+  min-width: 150px;
+}
+
 .snapshot-panel,
 .panel,
 .command-card {
@@ -282,6 +304,11 @@ h1 {
 .metric-card small {
   color: var(--green);
   font-weight: 720;
+}
+
+.metric-card small.change-negative,
+.change-negative {
+  color: var(--coral);
 }
 
 .dashboard-grid {
@@ -433,6 +460,36 @@ input {
   display: grid;
   gap: 14px;
   margin: 0;
+}
+
+.summary-panel {
+  background: linear-gradient(180deg, #ffffff, #f7fbfd);
+}
+
+.summary-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-list li {
+  position: relative;
+  padding-left: 18px;
+  color: #314156;
+  font-size: 14px;
+}
+
+.summary-list li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
 }
 
 .data-notes div {
@@ -700,6 +757,16 @@ td:nth-child(1) {
 
   .hero-subtitle {
     font-size: 17px;
+  }
+
+  .month-control {
+    align-items: stretch;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .month-control select {
+    width: 100%;
   }
 
   .snapshot-header,

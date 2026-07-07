@@ -1,132 +1,74 @@
-const domainData = [
-  {
-    domain: "google.com",
-    visits: 1360000,
-    share: 19.1,
-    referringDomains: 3912,
-    referringIps: 2103,
-    firstSeen: "2017-02-15",
-  },
-  {
-    domain: "youtube.com",
-    visits: 642000,
-    share: 9.0,
-    referringDomains: 1842,
-    referringIps: 1102,
-    firstSeen: "2017-03-11",
-  },
-  {
-    domain: "facebook.com",
-    visits: 487000,
-    share: 6.8,
-    referringDomains: 1728,
-    referringIps: 1009,
-    firstSeen: "2017-02-15",
-  },
-  {
-    domain: "instagram.com",
-    visits: 314000,
-    share: 4.4,
-    referringDomains: 1324,
-    referringIps: 811,
-    firstSeen: "2018-05-26",
-  },
-  {
-    domain: "x.com",
-    visits: 272000,
-    share: 3.8,
-    referringDomains: 1090,
-    referringIps: 742,
-    firstSeen: "2023-07-24",
-  },
-  {
-    domain: "reddit.com",
-    visits: 241000,
-    share: 3.4,
-    referringDomains: 836,
-    referringIps: 604,
-    firstSeen: "2016-12-02",
-  },
-  {
-    domain: "tiktok.com",
-    visits: 182000,
-    share: 2.6,
-    referringDomains: 623,
-    referringIps: 452,
-    firstSeen: "2020-02-10",
-  },
-  {
-    domain: "linkedin.com",
-    visits: 158000,
-    share: 2.2,
-    referringDomains: 590,
-    referringIps: 398,
-    firstSeen: "2017-01-04",
-  },
-  {
-    domain: "medium.com",
-    visits: 119000,
-    share: 1.7,
-    referringDomains: 421,
-    referringIps: 300,
-    firstSeen: "2017-08-19",
-  },
-  {
-    domain: "shopify.com",
-    visits: 110000,
-    share: 1.5,
-    referringDomains: 392,
-    referringIps: 277,
-    firstSeen: "2018-11-03",
-  },
-  {
-    domain: "github.com",
-    visits: 93000,
-    share: 1.3,
-    referringDomains: 318,
-    referringIps: 239,
-    firstSeen: "2017-06-21",
-  },
-  {
-    domain: "notion.so",
-    visits: 78000,
-    share: 1.1,
-    referringDomains: 244,
-    referringIps: 190,
-    firstSeen: "2020-09-13",
-  },
-  {
-    domain: "figma.com",
-    visits: 64000,
-    share: 0.9,
-    referringDomains: 202,
-    referringIps: 166,
-    firstSeen: "2019-04-18",
-  },
-  {
-    domain: "webflow.com",
-    visits: 52000,
-    share: 0.7,
-    referringDomains: 188,
-    referringIps: 142,
-    firstSeen: "2019-10-25",
-  },
-  {
-    domain: "producthunt.com",
-    visits: 46000,
-    share: 0.6,
-    referringDomains: 141,
-    referringIps: 99,
-    firstSeen: "2018-03-08",
-  },
+const baseDomains = [
+  ["google.com", 1360000, 19.1, 3912, 2103, "2017-02-15"],
+  ["youtube.com", 642000, 9.0, 1842, 1102, "2017-03-11"],
+  ["facebook.com", 487000, 6.8, 1728, 1009, "2017-02-15"],
+  ["instagram.com", 314000, 4.4, 1324, 811, "2018-05-26"],
+  ["x.com", 272000, 3.8, 1090, 742, "2023-07-24"],
+  ["reddit.com", 241000, 3.4, 836, 604, "2016-12-02"],
+  ["tiktok.com", 182000, 2.6, 623, 452, "2020-02-10"],
+  ["linkedin.com", 158000, 2.2, 590, 398, "2017-01-04"],
+  ["medium.com", 119000, 1.7, 421, 300, "2017-08-19"],
+  ["shopify.com", 110000, 1.5, 392, 277, "2018-11-03"],
+  ["github.com", 93000, 1.3, 318, 239, "2017-06-21"],
+  ["notion.so", 78000, 1.1, 244, 190, "2020-09-13"],
+  ["figma.com", 64000, 0.9, 202, 166, "2019-04-18"],
+  ["webflow.com", 52000, 0.7, 188, 142, "2019-10-25"],
+  ["producthunt.com", 46000, 0.6, 141, 99, "2018-03-08"],
 ];
 
-const trendData = [
-  602, 631, 613, 662, 621, 615, 629, 641, 738, 779, 792, 765, 776, 809, 793,
-  822, 817, 854, 903, 861, 941, 882, 907, 861, 920, 891, 936, 957, 1041, 991,
+const monthlyReports = [
+  {
+    key: "2026-06",
+    label: "2026 年 6 月",
+    period: "2026.06",
+    change: 8.7,
+    multipliers: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    trend: [
+      602, 631, 613, 662, 621, 615, 629, 641, 738, 779, 792, 765, 776, 809, 793,
+      822, 817, 854, 903, 861, 941, 882, 907, 861, 920, 891, 936, 957, 1041, 991,
+    ],
+    summary: [
+      "Google 仍是最大入口，单月估算访问量 1.36M，占比 19.1%，搜索入口的头部优势明显。",
+      "YouTube、Facebook、Instagram 合计贡献约 1.44M 访问，社交与视频内容对 Checkout 跳转仍然关键。",
+      "GitHub、Notion、Figma、Webflow 等工具社区来源占比不高，但更接近开发者和创作者决策场景。",
+    ],
+  },
+  {
+    key: "2026-05",
+    label: "2026 年 5 月",
+    period: "2026.05",
+    change: 5.2,
+    multipliers: [0.92, 0.95, 0.9, 0.88, 0.82, 0.93, 0.78, 0.86, 0.9, 0.96, 0.84, 0.88, 0.82, 0.8, 0.76],
+    trend: [
+      548, 559, 571, 568, 592, 604, 588, 610, 623, 618, 634, 642, 631, 657, 666,
+      681, 674, 690, 707, 698, 724, 718, 731, 742, 754, 748, 761, 776, 786, 793,
+    ],
+    summary: [
+      "5 月整体流量较 6 月低一档，但趋势仍保持稳定爬升，说明 Checkout 引荐来源没有出现明显断层。",
+      "Google 和 YouTube 继续占据前两位，头部来源结构稳定，适合作为长期基线观察。",
+      "TikTok、Product Hunt 等发现型渠道相对偏弱，本月更像搜索与既有社交网络驱动的流量结构。",
+    ],
+  },
+  {
+    key: "2026-04",
+    label: "2026 年 4 月",
+    period: "2026.04",
+    change: -2.4,
+    multipliers: [0.84, 0.8, 0.86, 0.72, 0.76, 0.88, 0.64, 0.82, 0.78, 0.9, 0.75, 0.7, 0.68, 0.66, 0.61],
+    trend: [
+      590, 584, 573, 568, 561, 548, 553, 542, 535, 529, 538, 522, 514, 509, 518,
+      506, 498, 503, 495, 489, 497, 482, 476, 470, 464, 472, 461, 455, 449, 442,
+    ],
+    summary: [
+      "4 月趋势为小幅回落，说明头部来源虽然稳定，但中长尾渠道的增量不足。",
+      "Reddit 和 Shopify 的相对韧性更好，内容讨论和商家生态可能在低增长月份承担稳定入口。",
+      "如果这是实盘数据，4 月应重点复盘内容投放节奏、社媒活动窗口和产品发布节点。",
+    ],
+  },
 ];
 
 const state = {
+  monthKey: monthlyReports[0].key,
   sortKey: "visits",
   sortDirection: "desc",
   query: "",
@@ -141,11 +83,29 @@ function compactNumber(value) {
   return String(value);
 }
 
+function getActiveReport() {
+  return monthlyReports.find((report) => report.key === state.monthKey) ?? monthlyReports[0];
+}
+
+function getDomainData(report = getActiveReport()) {
+  return baseDomains.map(([domain, visits, share, referringDomains, referringIps, firstSeen], index) => {
+    const multiplier = report.multipliers[index] ?? 1;
+    return {
+      domain,
+      visits: Math.round(visits * multiplier),
+      share: Number((share * multiplier).toFixed(1)),
+      referringDomains: Math.round(referringDomains * (0.88 + multiplier * 0.12)),
+      referringIps: Math.round(referringIps * (0.86 + multiplier * 0.14)),
+      firstSeen,
+    };
+  });
+}
+
 function getFilteredRows() {
   const query = state.query.trim().toLowerCase();
   const rows = query
-    ? domainData.filter((item) => item.domain.toLowerCase().includes(query))
-    : [...domainData];
+    ? getDomainData().filter((item) => item.domain.toLowerCase().includes(query))
+    : getDomainData();
 
   rows.sort((a, b) => {
     const aValue = a[state.sortKey];
@@ -162,24 +122,37 @@ function getFilteredRows() {
   return rows;
 }
 
+function renderMonthOptions() {
+  document.getElementById("monthSelect").innerHTML = monthlyReports
+    .map(
+      (report) => `
+        <option value="${report.key}"${report.key === state.monthKey ? " selected" : ""}>${report.label}</option>
+      `,
+    )
+    .join("");
+}
+
 function renderMetrics() {
+  const report = getActiveReport();
+  const domainData = getDomainData(report);
   const totalVisits = domainData.reduce((sum, item) => sum + item.visits, 0);
   const totalReferringDomains = domainData.reduce((sum, item) => sum + item.referringDomains, 0);
   const totalIps = domainData.reduce((sum, item) => sum + item.referringIps, 0);
   const metrics = [
-    ["引荐域名数", formatNumber.format(totalReferringDomains), "+3.6%"],
-    ["引荐访问量", compactNumber(totalVisits), "+8.7%"],
-    ["引荐 IP 数", formatNumber.format(totalIps), "+8.9%"],
-    ["已跟踪来源", formatNumber.format(domainData.length), "静态样例"],
+    ["引荐域名数", formatNumber.format(totalReferringDomains), `${report.change >= 0 ? "+" : ""}${report.change.toFixed(1)}%`],
+    ["引荐访问量", compactNumber(totalVisits), `${report.change >= 0 ? "+" : ""}${report.change.toFixed(1)}%`],
+    ["引荐 IP 数", formatNumber.format(totalIps), `${report.change >= 0 ? "+" : ""}${(report.change + 0.2).toFixed(1)}%`],
+    ["已跟踪来源", formatNumber.format(domainData.length), report.period],
   ];
 
+  document.getElementById("periodLabel").textContent = `${report.label}示例数据`;
   document.getElementById("metricGrid").innerHTML = metrics
     .map(
       ([label, value, change]) => `
         <div class="metric-card">
           <span>${label}</span>
           <strong>${value}</strong>
-          <small>${change}</small>
+          <small class="${String(change).startsWith("-") ? "change-negative" : ""}">${change}</small>
         </div>
       `,
     )
@@ -187,9 +160,12 @@ function renderMetrics() {
 }
 
 function renderBars() {
+  const report = getActiveReport();
+  const domainData = getDomainData(report);
   const rows = [...domainData].sort((a, b) => b.visits - a.visits).slice(0, state.limit);
   const maxVisits = Math.max(...domainData.map((item) => item.visits));
 
+  document.getElementById("barSubtitle").textContent = `${report.label}按来源域名估算的访问量排名。`;
   document.getElementById("barChart").innerHTML = rows
     .map((item) => {
       const width = Math.max(4, (item.visits / maxVisits) * 100);
@@ -207,15 +183,16 @@ function renderBars() {
 }
 
 function renderTrend() {
+  const report = getActiveReport();
   const chart = document.querySelector(".trend-chart");
   const grid = chart.querySelector(".grid-lines");
   const width = 560;
   const height = 240;
   const padding = 22;
-  const min = Math.min(...trendData) * 0.92;
-  const max = Math.max(...trendData) * 1.05;
-  const points = trendData.map((value, index) => {
-    const x = padding + (index / (trendData.length - 1)) * (width - padding * 2);
+  const min = Math.min(...report.trend) * 0.92;
+  const max = Math.max(...report.trend) * 1.05;
+  const points = report.trend.map((value, index) => {
+    const x = padding + (index / (report.trend.length - 1)) * (width - padding * 2);
     const y = height - padding - ((value - min) / (max - min)) * (height - padding * 2);
     return [x, y];
   });
@@ -229,13 +206,27 @@ function renderTrend() {
 
   const linePath = points.map(([x, y], index) => `${index === 0 ? "M" : "L"}${x},${y}`).join(" ");
   const areaPath = `${linePath} L${width - padding},${height - padding} L${padding},${height - padding} Z`;
+  const changeText = `${report.change >= 0 ? "+" : ""}${report.change.toFixed(1)}%`;
 
   document.getElementById("trendLine").setAttribute("d", linePath);
   document.getElementById("trendArea").setAttribute("d", areaPath);
+  document.getElementById("trendSubtitle").textContent = `${report.label}模拟 30 天引荐访问变化。`;
+  document.getElementById("trendChange").textContent = changeText;
+  document.getElementById("trendChange").classList.toggle("change-negative", report.change < 0);
+}
+
+function renderSummary() {
+  const report = getActiveReport();
+  document.getElementById("summaryLead").textContent = `${report.label}引荐来源结构摘要。`;
+  document.getElementById("monthlySummary").innerHTML = report.summary
+    .map((item) => `<li>${item}</li>`)
+    .join("");
 }
 
 function renderTable() {
+  const report = getActiveReport();
   const rows = getFilteredRows();
+  document.getElementById("tableSubtitle").textContent = `${report.label}来源明细，可搜索和排序。`;
   document.getElementById("domainRows").innerHTML = rows
     .map(
       (item, index) => `
@@ -265,8 +256,10 @@ function updateSortButtons() {
 }
 
 function exportCsv() {
-  const header = ["排名", "域名", "访问量", "占比", "引荐域名数", "引荐IP数", "首次发现"];
+  const report = getActiveReport();
+  const header = ["月份", "排名", "域名", "访问量", "占比", "引荐域名数", "引荐IP数", "首次发现"];
   const rows = getFilteredRows().map((item, index) => [
+    report.label,
     index + 1,
     item.domain,
     item.visits,
@@ -280,12 +273,28 @@ function exportCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "stripe-checkout-referring-domains-cn.csv";
+  link.download = `stripe-checkout-referring-domains-${report.key}.csv`;
   link.click();
   URL.revokeObjectURL(url);
 }
 
+function renderDashboard() {
+  renderMetrics();
+  renderBars();
+  renderTrend();
+  renderSummary();
+  renderTable();
+  updateSortButtons();
+}
+
 function bindEvents() {
+  document.getElementById("monthSelect").addEventListener("change", (event) => {
+    state.monthKey = event.target.value;
+    state.query = "";
+    document.getElementById("domainSearch").value = "";
+    renderDashboard();
+  });
+
   document.getElementById("rankLimit").addEventListener("change", (event) => {
     state.limit = Number(event.target.value);
     renderBars();
@@ -314,9 +323,6 @@ function bindEvents() {
   document.getElementById("exportCsv").addEventListener("click", exportCsv);
 }
 
-renderMetrics();
-renderBars();
-renderTrend();
-renderTable();
-updateSortButtons();
+renderMonthOptions();
+renderDashboard();
 bindEvents();

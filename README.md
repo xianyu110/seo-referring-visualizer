@@ -9,6 +9,7 @@
 ## 功能
 
 - 中文界面：导航、按钮、表格、数据说明全部中文化
+- 支持按月份切换数据，并为每个月生成独立总结
 - 顶部概览指标：引荐域名数、引荐访问量、引荐 IP 数、已跟踪来源
 - 主要引荐域名横向条形图
 - 30 天趋势线图
@@ -36,20 +37,28 @@ http://127.0.0.1:8080/
 
 ## 修改数据
 
-示例数据在 `app.js` 的 `domainData` 和 `trendData` 中。
+示例数据在 `app.js` 的 `monthlyReports` 和 `baseDomains` 中。
 
-如果后续要替换成真实导出的 SEO 数据，只需要保持字段一致：
+`baseDomains` 存放基础域名列表，`monthlyReports` 存放每个月的周期、趋势、倍率和总结。
+如果后续要替换成真实导出的 SEO 数据，可以按这个结构追加月份：
 
 ```js
 {
-  domain: "example.com",
-  visits: 120000,
-  share: 1.7,
-  referringDomains: 420,
-  referringIps: 300,
-  firstSeen: "2026-06-01"
+  key: "2026-07",
+  label: "2026 年 7 月",
+  period: "2026.07",
+  change: 4.8,
+  multipliers: [1, 0.98, 1.08],
+  trend: [620, 640, 670],
+  summary: [
+    "本月 Google 仍是最大来源。",
+    "社交流量占比提升。",
+    "开发者社区入口保持稳定。"
+  ]
 }
 ```
+
+如果你已经有每月真实导出的域名表，也可以把 `getDomainData()` 改成直接读取每个月的完整 rows。
 
 ## GitHub Pages 发布
 

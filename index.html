@@ -41,6 +41,10 @@
             <a class="button button-primary" href="#domains">查看引荐域名</a>
             <a class="button button-secondary" href="#readme">部署说明</a>
           </div>
+          <div class="month-control" aria-label="月份筛选">
+            <label for="monthSelect">按月份查看</label>
+            <select id="monthSelect"></select>
+          </div>
         </div>
 
         <div class="snapshot-panel" aria-label="流量快照">
@@ -49,7 +53,7 @@
               <span class="muted">目标域名</span>
               <strong>checkout.stripe.com</strong>
             </div>
-            <span class="status-dot">示例数据集</span>
+            <span class="status-dot" id="periodLabel">示例数据集</span>
           </div>
           <div class="metric-grid" id="metricGrid"></div>
         </div>
@@ -58,10 +62,10 @@
       <section class="dashboard-grid section-shell" aria-label="引荐来源总览图表">
         <article class="panel panel-large">
           <div class="panel-heading">
-            <div>
-              <h2>主要引荐域名</h2>
-              <p>按来源域名估算的访问量排名。</p>
-            </div>
+              <div>
+                <h2>主要引荐域名</h2>
+              <p id="barSubtitle">按来源域名估算的访问量排名。</p>
+              </div>
             <label class="select-control">
               <span>显示</span>
               <select id="rankLimit" aria-label="要展示的域名数量">
@@ -79,9 +83,9 @@
             <div class="panel-heading compact">
               <div>
                 <h2>访问趋势</h2>
-                <p>模拟 30 天引荐访问变化。</p>
+                <p id="trendSubtitle">模拟 30 天引荐访问变化。</p>
               </div>
-              <span class="change-positive">+8.7%</span>
+              <span class="change-positive" id="trendChange">+8.7%</span>
             </div>
             <svg class="trend-chart" viewBox="0 0 560 240" role="img" aria-labelledby="trendTitle">
               <title id="trendTitle">估算引荐访问趋势</title>
@@ -95,6 +99,16 @@
               <path id="trendArea" class="trend-area" />
               <path id="trendLine" class="trend-line" />
             </svg>
+          </article>
+
+          <article class="panel summary-panel">
+            <div class="panel-heading compact">
+              <div>
+                <h2>本月总结</h2>
+                <p id="summaryLead">根据当前月份的来源结构自动生成。</p>
+              </div>
+            </div>
+            <ul class="summary-list" id="monthlySummary"></ul>
           </article>
 
           <article class="panel" id="methodology">
@@ -115,7 +129,7 @@
               </div>
               <div>
                 <dt>数据集</dt>
-                <dd>当前为静态示例数据，可在 <code>app.js</code> 中替换。</dd>
+                <dd>当前为按月组织的静态示例数据，可在 <code>app.js</code> 中替换。</dd>
               </div>
             </dl>
           </article>
@@ -127,7 +141,7 @@
           <div class="panel-heading table-heading">
             <div>
               <h2>引荐域名明细</h2>
-              <p>搜索、排序并查看贡献最高的来源网站。</p>
+              <p id="tableSubtitle">搜索、排序并查看贡献最高的来源网站。</p>
             </div>
             <div class="table-tools">
               <label class="search-control">
