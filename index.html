@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A static GitHub Pages dashboard that visualizes referring website data for checkout.stripe.com."
+    />
+    <title>Stripe Checkout Referring Map</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="Stripe Checkout Referring Map home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Stripe Checkout Referring Map</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#overview" class="is-active">Overview</a>
+        <a href="#domains">Referring Domains</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#readme">README</a>
+      </nav>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">
+        View on GitHub
+      </a>
+    </header>
+
+    <main>
+      <section class="hero section-shell" id="overview">
+        <div class="hero-copy">
+          <p class="section-label">Open SEO dashboard</p>
+          <h1>Visualize who sends users into Stripe Checkout.</h1>
+          <p class="hero-subtitle">
+            A GitHub Pages ready dashboard inspired by
+            <a href="https://seo.box/referring/" target="_blank" rel="noreferrer">seo.box/referring</a>.
+            It turns referring-domain tables into a scannable map for SEO, growth, and market research.
+          </p>
+          <div class="hero-actions" aria-label="Page actions">
+            <a class="button button-primary" href="#domains">Explore domains</a>
+            <a class="button button-secondary" href="#readme">Deployment notes</a>
+          </div>
+        </div>
+
+        <div class="snapshot-panel" aria-label="Traffic snapshot">
+          <div class="snapshot-header">
+            <div>
+              <span class="muted">Target</span>
+              <strong>checkout.stripe.com</strong>
+            </div>
+            <span class="status-dot">Example dataset</span>
+          </div>
+          <div class="metric-grid" id="metricGrid"></div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid section-shell" aria-label="Referral overview charts">
+        <article class="panel panel-large">
+          <div class="panel-heading">
+            <div>
+              <h2>Top Referring Domains</h2>
+              <p>Estimated visits by source domain.</p>
+            </div>
+            <label class="select-control">
+              <span>Show</span>
+              <select id="rankLimit" aria-label="Number of domains to show">
+                <option value="5">Top 5</option>
+                <option value="10" selected>Top 10</option>
+                <option value="15">Top 15</option>
+              </select>
+            </label>
+          </div>
+          <div class="bar-chart" id="barChart" aria-label="Horizontal bar chart"></div>
+        </article>
+
+        <aside class="side-stack">
+          <article class="panel">
+            <div class="panel-heading compact">
+              <div>
+                <h2>Visit Trend</h2>
+                <p>Modeled 30-day movement.</p>
+              </div>
+              <span class="change-positive">+8.7%</span>
+            </div>
+            <svg class="trend-chart" viewBox="0 0 560 240" role="img" aria-labelledby="trendTitle">
+              <title id="trendTitle">Estimated referring visits trend</title>
+              <defs>
+                <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#147efb" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#147efb" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g class="grid-lines"></g>
+              <path id="trendArea" class="trend-area" />
+              <path id="trendLine" class="trend-line" />
+            </svg>
+          </article>
+
+          <article class="panel" id="methodology">
+            <div class="panel-heading compact">
+              <div>
+                <h2>About This Data</h2>
+                <p>Designed for clear interpretation.</p>
+              </div>
+            </div>
+            <dl class="data-notes">
+              <div>
+                <dt>Source style</dt>
+                <dd>Modeled after seo.box referring-domain reports.</dd>
+              </div>
+              <div>
+                <dt>Target domain</dt>
+                <dd>checkout.stripe.com</dd>
+              </div>
+              <div>
+                <dt>Dataset</dt>
+                <dd>Static example values that can be replaced in <code>app.js</code>.</dd>
+              </div>
+            </dl>
+          </article>
+        </aside>
+      </section>
+
+      <section class="section-shell" id="domains">
+        <article class="panel table-panel">
+          <div class="panel-heading table-heading">
+            <div>
+              <h2>Referring Domains</h2>
+              <p>Search, sort, and inspect the strongest sources.</p>
+            </div>
+            <div class="table-tools">
+              <label class="search-control">
+                <span class="sr-only">Search domains</span>
+                <input id="domainSearch" type="search" placeholder="Search domains..." />
+              </label>
+              <button class="button button-secondary" id="exportCsv" type="button">Export CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">
+                    <button class="sort-button" data-sort="domain" type="button">Domain</button>
+                  </th>
+                  <th scope="col">
+                    <button class="sort-button is-sorted" data-sort="visits" type="button">Visits</button>
+                  </th>
+                  <th scope="col">
+                    <button class="sort-button" data-sort="share" type="button">Share</button>
+                  </th>
+                  <th scope="col">
+                    <button class="sort-button" data-sort="referringDomains" type="button">Referring Domains</button>
+                  </th>
+                  <th scope="col">First Seen</th>
+                </tr>
+              </thead>
+              <tbody id="domainRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="readme-band" id="readme">
+        <div class="section-shell readme-grid">
+          <div>
+            <h2>GitHub Pages Ready</h2>
+            <p>
+              This repository can be published directly from the root directory. The README includes the local
+              preview command, data editing notes, and the GitHub Pages settings path.
+            </p>
+          </div>
+          <div class="command-card" aria-label="Local preview command">
+            <span>Local preview</span>
+            <code>python3 -m http.server 8080</code>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Unofficial visualization. Not affiliated with Stripe or seo.box.</span>
+      <a href="https://seo.box/referring/" target="_blank" rel="noreferrer">Reference page</a>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
