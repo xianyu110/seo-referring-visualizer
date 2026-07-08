@@ -9,11 +9,11 @@
 ## 功能
 
 - 中文界面：导航、按钮、表格、数据说明全部中文化
-- 支持按月份切换数据，并为每个月生成独立总结
-- 顶部概览指标：引荐域名数、引荐访问量、引荐 IP 数、已跟踪来源
-- 主要引荐域名横向条形图
+- 支持按月份切换真实来源网址数据，并为每个月生成独立总结
+- 顶部概览指标：总占比、总访问、Top 来源、收录网址
+- 主要引荐网址横向条形图
 - 30 天趋势线图
-- 可搜索、可排序的引荐域名表格
+- 可搜索、可排序的引荐网址表格
 - 一键导出 CSV
 - 纯静态 HTML/CSS/JS，无后端、无构建步骤、无外部依赖
 
@@ -37,28 +37,30 @@ http://127.0.0.1:8080/
 
 ## 修改数据
 
-示例数据在 `app.js` 的 `monthlyReports` 和 `baseDomains` 中。
+数据在 `app.js` 的 `monthlyReports` 中。
 
-`baseDomains` 存放基础域名列表，`monthlyReports` 存放每个月的周期、趋势、倍率和总结。
-如果后续要替换成真实导出的 SEO 数据，可以按这个结构追加月份：
+当前数据来自 `https://seo.box/referring/YYYYMM.json` 的静态快照，已内嵌到 GitHub Pages，不依赖运行时接口请求。
+每个月包含 `totalShare`、`totalVisits` 和 `records`：
 
 ```js
 {
-  key: "2026-07",
-  label: "2026 年 7 月",
-  period: "2026.07",
-  change: 4.8,
-  multipliers: [1, 0.98, 1.08],
-  trend: [620, 640, 670],
-  summary: [
-    "本月 Google 仍是最大来源。",
-    "社交流量占比提升。",
-    "开发者社区入口保持稳定。"
+  key: "202606",
+  label: "2026.06",
+  totalShare: 1,
+  totalVisits: 30534883.388,
+  records: [
+    {
+      domain: "higgsfield.ai",
+      rank: 1545,
+      share: 0.0527806,
+      visits: 1611649.315,
+      change: 0.66553822
+    }
   ]
 }
 ```
 
-如果你已经有每月真实导出的域名表，也可以把 `getDomainData()` 改成直接读取每个月的完整 rows。
+页面默认保留 2024.01 到 2026.06 共 30 个月，每个月取源站 Top 20。
 
 ## GitHub Pages 发布
 

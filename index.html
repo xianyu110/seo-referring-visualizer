@@ -63,8 +63,8 @@
         <article class="panel panel-large">
           <div class="panel-heading">
               <div>
-                <h2>主要引荐域名</h2>
-              <p id="barSubtitle">按来源域名估算的访问量排名。</p>
+              <h2>主要引荐网址</h2>
+              <p id="barSubtitle">按真实来源网址统计的访问量排名。</p>
               </div>
             <label class="select-control">
               <span>显示</span>
@@ -105,7 +105,7 @@
             <div class="panel-heading compact">
               <div>
                 <h2>本月总结</h2>
-                <p id="summaryLead">根据当前月份的来源结构自动生成。</p>
+                <p id="summaryLead">根据当前月份的真实来源网址自动生成。</p>
               </div>
             </div>
             <ul class="summary-list" id="monthlySummary"></ul>
@@ -129,7 +129,7 @@
               </div>
               <div>
                 <dt>数据集</dt>
-                <dd>当前为按月组织的静态示例数据，可在 <code>app.js</code> 中替换。</dd>
+                <dd>当前内嵌来自 <code>seo.box/referring/YYYYMM.json</code> 的真实月度快照。</dd>
               </div>
             </dl>
           </article>
@@ -140,8 +140,8 @@
         <article class="panel table-panel">
           <div class="panel-heading table-heading">
             <div>
-              <h2>引荐域名明细</h2>
-              <p id="tableSubtitle">搜索、排序并查看贡献最高的来源网站。</p>
+              <h2>引荐网址明细</h2>
+              <p id="tableSubtitle">搜索、排序并查看贡献最高的真实来源网站。</p>
             </div>
             <div class="table-tools">
               <label class="search-control">
@@ -157,18 +157,20 @@
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">
-                    <button class="sort-button" data-sort="domain" type="button">域名</button>
+                    <button class="sort-button" data-sort="domain" type="button">Domain</button>
                   </th>
                   <th scope="col">
-                    <button class="sort-button is-sorted" data-sort="visits" type="button">访问量</button>
+                    <button class="sort-button" data-sort="rank" type="button">Global Rank</button>
                   </th>
                   <th scope="col">
-                    <button class="sort-button" data-sort="share" type="button">占比</button>
+                    <button class="sort-button" data-sort="share" type="button">Share (%)</button>
                   </th>
                   <th scope="col">
-                    <button class="sort-button" data-sort="referringDomains" type="button">引荐域名数</button>
+                    <button class="sort-button is-sorted" data-sort="visits" type="button">Visits (K)</button>
                   </th>
-                  <th scope="col">首次发现</th>
+                  <th scope="col">
+                    <button class="sort-button" data-sort="change" type="button">Change (%)</button>
+                  </th>
                 </tr>
               </thead>
               <tbody id="domainRows"></tbody>
