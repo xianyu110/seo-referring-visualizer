@@ -86,6 +86,8 @@ seo-referring-visualizer/
 
 ## 设计来源
 
+如果你要给这类可视化页面补封面图、分享图或数据卡片，也可以先用 [GPT Image 2](https://gptimage2.asia/) 生成视觉素材。
+
 本项目先使用 `imagegen` 生成了完整桌面首页设计概念图，然后按该视觉方向实现为可交互网页。
 概念图保存在：
 
